@@ -14,9 +14,30 @@ This repository answers that question in **two complementary parts**:
    - Breaks down **how CNNs and Vision Transformers work in general**, and then traces **how each architecture solves image recognition on a single `32×32` medical cell image** — from raw pixel grids all the way to calibrated class probabilities.
    - Every intermediate tensor, dot product, feature map, attention head, and attention rollout is computed explicitly, verified against PyTorch, and visualized in dedicated panels.
 
+<p align="center">
+  <img src="images/cnn_end_to_end_journey.png" alt="CNN End-to-End Journey and 91.20% Test Verification" width="90%" />
+</p>
+<p align="center">
+  <em><strong>End-to-End CNN Proof (BloodMNIST):</strong> Traces a <code>32×32</code> eosinophil from raw pixels through 4 convolutional kernels, deeper feature hierarchies, and Grad-CAM to a 78.4% confident prediction, achieving <strong>91.20% test accuracy</strong> across 3,421 held-out blood cells. <a href="#1-inside-a-convolutional-neural-network-cnn">More details below.</a></em>
+</p>
+
+<p align="center">
+  <img src="images/vit_end_to_end_journey.png" alt="ViT End-to-End Journey and 95.03% Test Verification" width="90%" />
+</p>
+<p align="center">
+  <em><strong>End-to-End Vision Transformer Proof (BloodMNIST):</strong> Traces a <code>32×32</code> neutrophil through <code>4×4</code> patchification (64 patches), learned positional embeddings, Multi-Head Self-Attention, and 4-block Attention Rollout to a 96.6% confident prediction, achieving <strong>95.03% test accuracy</strong> across 3,421 held-out blood cells. <a href="#2-inside-a-vision-transformer-vit">More details below.</a></em>
+</p>
+
 2. **Part II — CS184A (AI in Medicine & Biology) Custom CNN vs. ViT Benchmark (`PathMNIST`, 9 Colorectal Tissue Classes):**
    - Includes our Google Colab research notebook (`CS184A_Final_Project_CNN_vs_ViT_PathMNIST.ipynb`) where we **custom-designed both a CNN (`CustomCNN`) and a Vision Transformer (`LightweightViT`)** for `32×32` medical histology images from **PathMNIST** (MedMNIST).
    - Systematically evaluates how both architectures perform under different **activation functions (`ReLU` vs. `Sigmoid`)**, **optimizers (`Adam` vs. `SGD with Momentum`)**, and **training data fractions (`10%`, `50%`, `100%`)**, measuring accuracy, Macro-F1, convergence speed, and **first-layer / last-layer gradient norm ratios** to expose vanishing gradients directly.
+
+<p align="center">
+  <img src="images/cs184a_val_acc_and_gradients.png" alt="CS184A Validation Accuracy and First/Last Layer Gradient Ratio Curves" width="95%" />
+</p>
+<p align="center">
+  <em><strong>CS184A PathMNIST Benchmark (ReLU vs. Sigmoid &amp; Adam vs. SGDM):</strong> Compares validation accuracy and log-scale first/last layer gradient ratios across 20 epochs, visually proving how Sigmoid triggers severe vanishing gradients in plain CNNs (collapsing SGDM to 14.3%) while ViT's residual connections and Pre-LayerNorm preserve gradient flow (83.0%–84.7%). <a href="#part-ii--cs184a-ai-in-medicine--biology-custom-cnn-vs-vit-benchmark-on-pathmnist">More details below.</a></em>
+</p>
 
 ---
 
@@ -61,9 +82,6 @@ In [`cnn_four_kernels_step_by_step.ipynb`](cnn_four_kernels_step_by_step.ipynb),
 <p align="center">
   <img src="images/cnn_four_kernels_stacked.png" alt="CNN Four Kernels Stacked Feature Tensor" width="90%" />
 </p>
-<p align="center">
-  <img src="images/cnn_end_to_end_journey.png" alt="CNN End-to-End Journey and 91.20% Test Verification" width="90%" />
-</p>
 
 ---
 
@@ -91,9 +109,6 @@ In [`vit_32x32_step_by_step.ipynb`](vit_32x32_step_by_step.ipynb), we trace `Blo
 </p>
 <p align="center">
   <img src="images/vit_attention_rollout.png" alt="ViT 4-Block Attention Rollout" width="90%" />
-</p>
-<p align="center">
-  <img src="images/vit_end_to_end_journey.png" alt="ViT End-to-End Journey and 95.03% Test Verification" width="90%" />
 </p>
 
 ---
@@ -162,11 +177,8 @@ In [`CS184A_Final_Project_CNN_vs_ViT_PathMNIST.ipynb`](CS184A_Final_Project_CNN_
 
 ---
 
-### Visual Results: Validation Curves, Gradient Flow & Summary Charts
+### Visual Results: Validation Accuracy Summary Chart
 
-<p align="center">
-  <img src="images/cs184a_val_acc_and_gradients.png" alt="CS184A Validation Accuracy and First/Last Layer Gradient Ratio Curves" width="95%" />
-</p>
 <p align="center">
   <img src="images/cs184a_summary_comparison.png" alt="CS184A Best Validation Accuracy Summary Comparison" width="95%" />
 </p>
