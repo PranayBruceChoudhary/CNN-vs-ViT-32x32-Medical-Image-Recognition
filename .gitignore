@@ -1,0 +1,13 @@
+# Large MedMNIST dataset files (auto-downloaded by notebooks via `medmnist`)
+data/
+*.npz
+*.npy
+
+# Jupyter & Python caches
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+results_debug/
